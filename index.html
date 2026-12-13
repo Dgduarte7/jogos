@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jogos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--cy:#19f0ff;--mg:#ff2e88;--ink:#eaf6ff;--dim:#8fa3c4;--bg:#060914}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#2a0f3a 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 'Chakra Petch',system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:clamp(24px,6vw,72px) 16px}
+h1{margin:0;font-size:clamp(40px,8vw,52px);line-height:1.05;color:var(--cy);text-shadow:0 0 28px rgba(25,240,255,.45)}
+p{color:#c9d6ea;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:32px}
+a.game{display:block;text-decoration:none;color:inherit;background:rgba(6,11,26,.75);border:1px solid #24314f;border-radius:6px;overflow:hidden}
+a.game:hover,a.game:focus-visible{border-color:var(--cy);box-shadow:0 0 24px rgba(25,240,255,.25);outline:none}
+.art{height:170px;display:grid;place-items:center;background:linear-gradient(160deg,#0b1430,#2a0f3a);font-size:84px;font-weight:700;color:var(--cy);text-shadow:0 0 30px rgba(25,240,255,.7);border-bottom:3px solid var(--mg)}
+.info{padding:14px 16px}
+.info b{font-size:20px}
+.info span{display:block;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Jogos</h1>
+  <p>Jogos feitos no navegador. Clique para jogar, sem instalar nada.</p>
+  <div class="grid">
+    <a class="game" href="DG-PROTOCOLO-NEON/">
+      <div class="art">DG</div>
+      <div class="info"><b>DG: Protocolo Neon</b><span>FPS 3D futurista · 5 armas · 3 mapas · ondas de robôs</span></div>
+    </a>
+  </div>
+</main>
+</body>
+</html>
