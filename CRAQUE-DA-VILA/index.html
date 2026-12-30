@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Craque da Vila</title>
+<meta name="claude:search" content="Craque da Vila: jogo 3D de mundo aberto no navegador com carreira de futebol, da várzea do Campo da Vila até a final pela Seleção. Ande de bicicleta pela cidade (pedale tocando Shift, bunny hop, empinar, rampas e tombos), faça entregas de pizza, treinos, embaixadinhas e partidas jogadas em lances contra zagueiros e goleiro.">
+<meta name="description" content="Jogo 3D de mundo aberto com carreira de futebol e bicicleta pela cidade.">
+<meta name="theme-color" content="#0b1410">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Bungee&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/jogo.css">
+</head>
+<body>
+<div id="jogo"></div>
+<div id="hud" hidden></div>
+
+<!-- controles de toque (celular e tablet) -->
+<div id="toque" hidden>
+  <div id="olhar"></div>
+  <div id="joy"><i></i></div>
+  <div class="botoes-toque">
+    <button data-k="KeyF" class="b-f"><span>Bike</span></button>
+    <button data-k="KeyQ" class="b-q"><span>—</span></button>
+    <button data-k="KeyE" class="b-e"><span>Ação</span></button>
+    <button data-k="ShiftLeft" class="b-shift"><span>Correr</span></button>
+    <button data-k="Space" class="b-space"><span>Pular</span></button>
+  </div>
+  <div class="botoes-topo"><button id="tq-mapa">Mapa</button><button id="tq-pausa" aria-label="Pausa">II</button></div>
+</div>
+
+<div id="carregando" class="tela">
+  <div class="bola-load" aria-hidden="true"></div>
+  <p>Montando a vila…</p>
+</div>
+
+<div id="titulo" class="tela grain" hidden>
+  <div class="logo">
+    <h1 data-split>CRAQUE DA VILA</h1>
+    <p class="mask-line"><span>Da várzea à Seleção. De bike pela cidade.</span></p>
+  </div>
+  <nav class="menu-titulo">
+    <button id="t-cont" class="ok" hidden>Continuar carreira</button>
+    <button id="t-novo" class="ok">Nova carreira</button>
+    <button id="t-ajuda">Como jogar</button>
+  </nav>
+  <div class="rodape"><button id="t-som">🔊 Som ligado</button><button id="t-qual">Gráficos</button></div>
+</div>
+
+<div id="novo" class="tela" hidden>
+  <div class="cartao">
+    <h2>Seu craque</h2>
+    <label>Nome na camisa <input id="n-nome" maxlength="11" autocomplete="off" spellcheck="false"></label>
+    <label>Número <input id="n-num" type="number" min="1" max="99" inputmode="numeric"></label>
+    <div class="campo-linha"><span>Pele</span><div id="n-pele" class="swatches"></div></div>
+    <div class="campo-linha"><span>Cabelo</span><div id="n-cab" class="opcoes"></div></div>
+    <div class="campo-linha"><span>Cor do cabelo</span><div id="n-cabcor" class="swatches"></div></div>
+    <div class="botoes"><button id="n-voltar">Voltar</button><button id="n-ok" class="ok">Começar</button></div>
+  </div>
+</div>
+
+<div id="ajuda" class="tela-modal" hidden>
+  <div class="cartao">
+    <h2>Como jogar</h2>
+    <p>Você começa no <b>Vila FC</b>, o time de várzea do bairro. Todo dia tem jogo das <b>12h às 20h</b>: vá até o marcador amarelo e jogue os lances decisivos. Gols e vitórias dão fama; com fama, o empresário <b>Seu Bené</b> manda propostas do Atlético Metropolitano e do Capital FC. Com 5 estrelas vem a convocação para a <b>final da Copa Continental</b>.</p>
+    <table class="ctl">
+      <tr><td>Cidade</td><td><b>WASD</b> anda · <b>Shift</b> corre · <b>Espaço</b> pula · <b>E</b> entra nos lugares · <b>F</b> bike · <b>M</b> mapa · <b>R</b> rádio · <b>Esc</b> pausa</td></tr>
+      <tr><td>Bike</td><td><b>W</b> pedala · <b>toque Shift</b> várias vezes para acelerar · <b>S</b> freia · <b>A/D</b> vira · <b>Espaço</b> bunny hop · <b>Q</b> empina · <b>H</b> campainha · <b>F</b> desce</td></tr>
+      <tr><td>Jogo</td><td>segure <b>Espaço</b> ou clique e solte para chutar (faixa verde = força boa) · <b>A</b> ou <b>D</b> apertado no chute escolhe o canto · <b>E</b> passe e tabela · <b>Q</b> drible · <b>Shift</b> corre</td></tr>
+      <tr><td>Falta e pênalti</td><td><b>WASD</b> ou mouse mira · segure <b>Espaço</b> e solte</td></tr>
+      <tr><td>Grana</td><td>entregas na Pizzaria, gorjeta nas embaixadinhas, manobras de bike e salário. Gaste na loja Esporte Total e no Açaí.</td></tr>
+    </table>
+    <button id="ajuda-x" class="ok">Entendi</button>
+  </div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/base.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/personagem.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/transito.js"></script>
+<script src="js/bike.js"></script>
+<script src="js/jogador.js"></script>
+<script src="js/partida.js"></script>
+<script src="js/carreira.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
